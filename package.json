@@ -1,0 +1,21 @@
+{
+  "name": "framejet",
+  "version": "0.1.0",
+  "description": "Render deterministic Canvas and WebGL scenes to MP4 with Chromium WebCodecs and FFmpeg",
+  "type": "module",
+  "engines": {"node": ">=22.12"},
+  "bin": {"framejet": "./bin/framejet.js"},
+  "exports": {".": "./src/index.js", "./scene": "./src/scene.js"},
+  "types": "./src/index.d.ts",
+  "files": ["src", "bin", "examples", "README.md"],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node bin/framejet.js render examples/orbit.js -o out/orbit.mp4 --force",
+    "benchmark": "node bin/framejet.js bench examples/orbit.js -o out/bench.mp4 --runs 3 --force"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "puppeteer-core": "25.4.0",
+    "three": "0.186.1"
+  }
+}
