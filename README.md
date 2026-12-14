@@ -2,7 +2,25 @@
 
 Write a JavaScript or TypeScript function that draws a frame. Preview it in a browser, seek to any frame, and export H.264 MP4 or a PNG. Canvas 2D, Three.js and custom WebGL renderers share the same clock and export pipeline.
 
-## Run an example
+## Video examples
+
+Click a preview to open the full MP4. Each example includes the scene code that produced it.
+
+| Orbit · Three.js | Ripple · Canvas 2D | Crossfade · Both scenes |
+| :---: | :---: | :---: |
+| [![A multicolored ribbed knot turns in space](media/orbit.gif)](media/orbit.mp4) | [![Colorful concentric waves pulse around a title](media/ripple.gif)](media/ripple.mp4) | [![The animated waves dissolve into the rotating knot](media/cut.gif)](media/cut.mp4) |
+| [Watch 12 s](media/orbit.mp4) · [Source](examples/orbit.js) | [Watch 10 s](media/ripple.mp4) · [Source](examples/ripple.js) | [Watch 11 s](media/cut.mp4) · [Source](examples/cut.js) |
+
+The gallery uses short looping GIFs and 720p MP4s for quick loading. Render the original 1080p scenes from the repository with these commands.
+
+```sh
+npm ci
+node bin/framejet.js render examples/orbit.js -o out/orbit.mp4
+node bin/framejet.js render examples/ripple.js -o out/ripple.mp4
+node bin/framejet.js render examples/cut.js -o out/cut.mp4
+```
+
+## Setup and preview
 
 Use Node 22.12 or newer, an installed Chrome or Chromium, and FFmpeg with ffprobe on your PATH. For the fallback encoder, FFmpeg needs libx264. Set `CHROME_PATH` if browser discovery fails.
 
